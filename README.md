@@ -20,6 +20,6 @@ Abra `config.js` e cole a URL e a chave anon nos dois campos.
 - Vercel: importe o repositório e clique em Deploy.
 
 ## 4. Primeiro uso
-Abra o site > Painel ADM > entre com login admin123 e senha admin123 (ou a que você definir).
+Abra o site > Painel ADM > entre com login (ou a que você definir).
 Toque em "Publicar alterações" uma vez para gravar o conteúdo no Supabase.
 A partir daí, tudo (textos, fotos, vídeos) é editado pelo painel, sem mexer em código.
