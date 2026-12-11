@@ -686,7 +686,7 @@ document.querySelectorAll('main section .wrap > *:not(.v2r):not(.v2h), main .car
 io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v2in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.v2r:not(.v2in)').forEach(e=>io.observe(e))}
 addEventListener('scroll',()=>{const hd=document.querySelector('header');if(hd)hd.classList.toggle('v2solid',scrollY>40)},{passive:true});
-new MutationObserver(()=>requestAnimationFrame(enhance)).observe(document.getElementById('root'),{childList:true});
+new MutationObserver(()=>setTimeout(enhance,0)).observe(document.getElementById('root'),{childList:true});
 if((location.hash||'')!=='#admin'){SITE=false;route()}enhance();
 })();
 /* ===== Visual v3 ===== */
@@ -701,7 +701,7 @@ const hero=document.querySelector('.v2hero');if(hero&&!hero.querySelector('.v3do
 document.querySelectorAll('#galeria .gal figure').forEach(f=>{const m=f.querySelector('img');if(m&&!f.dataset.v3){f.dataset.v3=1;const k=()=>{if(m.naturalHeight>m.naturalWidth*1.45)f.classList.add('v3tall')};m.complete?k():m.addEventListener('load',k,{once:true})}const v=f.querySelector('video');if(v&&!f.dataset.v3){f.dataset.v3=1;f.classList.add('v3tall')}});
 prog();spy()}
 addEventListener('scroll',()=>{prog();spy()},{passive:true});addEventListener('resize',prog);addEventListener('hashchange',()=>setTimeout(v3,50));
-new MutationObserver(()=>requestAnimationFrame(v3)).observe(document.getElementById('root'),{childList:true});
+new MutationObserver(()=>setTimeout(v3,0)).observe(document.getElementById('root'),{childList:true});
 v3();
 })();
 /* ===== Visual v4: redesign premium ===== */
@@ -740,7 +740,7 @@ const cl=[...document.querySelectorAll('#contato .list li')].map(l=>{const a=l.q
 const about=(document.querySelector('#advogada .pt')&&[...document.querySelectorAll('#advogada p')].map(p=>p.textContent).find(t=>t.length>60))||'';
 [...fw.children].forEach((c,i)=>{if(c.tagName==='DIV'&&!c.classList.contains('devby')&&/OAB|WhatsApp/.test(c.textContent)&&!/informativo|privacidade/i.test(c.textContent))c.classList.add('v4hide')});fw.insertAdjacentHTML('afterbegin','<div class="v4foot"><div class="fb"><b>'+esc(S().name||'')+'</b><small>'+esc(S().sub||'')+(oabTxt?' · '+esc(oabTxt):'')+'</small>'+(about?'<p>'+esc(about)+'</p>':'')+'</div><div><h4>Navegação</h4><ul>'+navs+'</ul></div><div><h4>Contato</h4><ul>'+cl+'</ul></div></div>')}
 }
-new MutationObserver(()=>requestAnimationFrame(v4)).observe(document.getElementById('root'),{childList:true});
+new MutationObserver(()=>setTimeout(v4,0)).observe(document.getElementById('root'),{childList:true});
 addEventListener('hashchange',()=>setTimeout(v4,60));
 v4();
 })();
